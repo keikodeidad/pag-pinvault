@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiApp - Descargar APK para Android</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+
+  <!-- Parser ligero de Markdown a HTML -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #38bdf8;
+      --accent-text: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      padding: 32px 18px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      object-fit: cover;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    h1 { font-size: 1.6rem; line-height: 1.2; }
+    .subtitle { font-size: 0.9rem; color: var(--muted); }
+    .repo-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .repo-link:hover { text-decoration: underline; }
+    p.desc { color: var(--muted); margin-bottom: 20px; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .meta strong { color: var(--text); }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 10px;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .note {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Estilos para el contenido renderizado del README */
+    .readme-title {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .readme-body {
+      color: #e2e8f0;
+      font-size: 0.96rem;
+      overflow-wrap: anywhere;
+    }
+    .readme-body h1,
+    .readme-body h2,
+    .readme-body h3 {
+      margin-top: 20px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .readme-body h1 { font-size: 1.45rem; }
+    .readme-body h2 { font-size: 1.22rem; }
+    .readme-body h3 { font-size: 1.05rem; }
+    .readme-body p,
+    .readme-body ul,
+    .readme-body ol {
+      margin-bottom: 12px;
+    }
+    .readme-body ul,
+    .readme-body ol {
+      padding-left: 22px;
+    }
+    .readme-body li { margin-bottom: 6px; }
+    .readme-body a { color: var(--accent); }
+    .readme-body code {
+      background: var(--surface);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+    }
+    .readme-body pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+    .readme-body pre code {
+      background: transparent;
+      padding: 0;
+    }
+    .readme-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+    .readme-body blockquote {
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+      color: var(--muted);
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <main class="card">
+      <div class="hero-top">
+        <div class="app-header">
+          <img
+            src="icon.png"
+            alt="Ícono de MiApp"
+            class="app-icon"
+            onerror="this.style.display='none'"
+          />
+          <div>
+            <h1 id="app-name">MiApp</h1>
+            <div class="subtitle">Instalador oficial para Android</div>
+          </div>
+        </div>
+        <a id="repo-link" class="repo-link" href="#" target="_blank" rel="noopener noreferrer">
+          Ver en GitHub →
+        </a>
+      </div>
+
+      <p class="desc">
+        Descargador local de contenido de Pinterest para Android. Extrae directamente desde el dispositivo sin servidor propio.
+      </p>
+
+      <div class="meta">
+        <div>Versión: <strong id="version">Cargando...</strong></div>
+        <div>Archivo: <strong id="file-info">Buscando APK...</strong></div>
+      </div>
+
+      <a id="download-btn" class="btn disabled" href="#" rel="noopener noreferrer">
+        Cargando enlace...
+      </a>
+
+      <p class="note">
+        Al abrir el archivo APK en Android, si es la primera vez desde tu navegador, activa "Instalar apps desconocidas" cuando el sistema lo pida.
+      </p>
+    </main>
+
+    <section class="card">
+      <h2 class="readme-title">Documentación y novedades (README.md)</h2>
+      <div id="readme-content" class="readme-body">Cargando README desde GitHub...</div>
+    </section>
+  </div>
+
+  <script>
+    const GITHUB_USER = "https://github.com/keikodeidad";
+    const GITHUB_REPO = "https://github.com/keikodeidad/pinvault-catlang-release";
+
+    const REPO_URL = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}`;
+    const LATEST_RELEASE_API = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/releases/latest`;
+    const README_API = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/readme`;
+
+    document.getElementById("repo-link").href = REPO_URL;
+
+    function decodeBase64Utf8(base64Str) {
+      const clean = base64Str.replace(/\n/g, "");
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new TextDecoder("utf-8").decode(bytes);
+    }
+
+    async function loadLatestRelease() {
+      const versionEl = document.getElementById("version");
+      const fileInfoEl = document.getElementById("file-info");
+      const btnEl = document.getElementById("download-btn");
+
+      try {
+        const res = await fetch(LATEST_RELEASE_API);
+        if (!res.ok) throw new Error("Release no disponible");
+
+        const data = await res.json();
+        const apkAsset = (data.assets || []).find(asset => asset.name.toLowerCase().endsWith(".apk"));
+
+        versionEl.textContent = data.tag_name || "Última versión";
+
+        if (!apkAsset) {
+          fileInfoEl.textContent = "Sin archivo .apk adjunto en el release";
+          btnEl.textContent = "Ver Release en GitHub";
+          btnEl.href = data.html_url || `${REPO_URL}/releases/latest`;
+          btnEl.classList.remove("disabled");
+          return;
+        }
+
+        const sizeMb = (apkAsset.size / (1024 * 1024)).toFixed(2);
+        fileInfoEl.textContent = `${apkAsset.name} (${sizeMb} MB)`;
+        btnEl.href = apkAsset.browser_download_url;
+        btnEl.setAttribute("download", apkAsset.name);
+        btnEl.textContent = `Descargar APK (${data.tag_name || "latest"})`;
+        btnEl.classList.remove("disabled");
+      } catch (err) {
+        versionEl.textContent = "No disponible por ahora";
+        fileInfoEl.textContent = "Consulta directa en Releases";
+        btnEl.href = `${REPO_URL}/releases/latest`;
+        btnEl.textContent = "Ir a Releases en GitHub";
+        btnEl.classList.remove("disabled");
+      }
+    }
+
+    async function loadReadme() {
+      const readmeEl = document.getElementById("readme-content");
+
+      try {
+        const res = await fetch(README_API);
+        if (!res.ok) throw new Error("README no encontrado");
+
+        const data = await res.json();
+        if (!data.content) throw new Error("Contenido vacío");
+
+        const markdownText = decodeBase64Utf8(data.content);
+        const htmlContent = marked.parse(markdownText);
+        readmeEl.innerHTML = htmlContent;
+      } catch (err) {
+        readmeEl.innerHTML = `No se pudo cargar el README automáticamente. Puedes revisarlo directamente en <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">el repositorio de GitHub</a>.`;
+      }
+    }
+
+    loadLatestRelease();
+    loadReadme();
+  </script>
+</body>
+</html>
